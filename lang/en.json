@@ -1,0 +1,22 @@
+{
+    "Active": "Active",
+    "Inactive": "Inactive",
+    "Pending": "Pending",
+    "Confirmed": "Confirmed",
+    "Cancelled": "Cancelled",
+    "Failed": "Failed",
+    "Successful": "Successful",
+    "Pending Payment": "Pending Payment",
+    "Paid": "Paid",
+    "Unpaid": "Unpaid",
+    "Order Created Successfully.": "Order created successfully.",
+    "Order Cancelled Successfully.": "Order cancelled successfully.",
+    "Registered successfully.": "Registered successfully.",
+    "Logged in successfully.": "Logged in successfully.",
+    "Invalid email or password.": "Invalid email or password.",
+    "Email is required.": "Email is required.",
+    "Please enter a valid email address.": "Please enter a valid email address.",
+    "Password is required.": "Password is required.",
+    "Password must be a string.": "Password must be a string.",
+    "Too many login attempts. Try again in :seconds seconds.": "Too many login attempts. Try again in :seconds seconds."
+}

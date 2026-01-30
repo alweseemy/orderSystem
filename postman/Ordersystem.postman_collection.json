@@ -1,0 +1,504 @@
+{
+  "info": {
+    "_postman_id": "2d9029d1-1c45-494c-946b-a91f09cd5fc3",
+    "name": "Ordersystem",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1972151",
+    "_collection_link": "https://go.postman.co/collection/1972151-2d9029d1-1c45-494c-946b-a91f09cd5fc3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "mahmoud",
+                  "type": "text",
+                  "uuid": "de278232-45d2-4537-a9c8-ca2d9115e5be"
+                },
+                {
+                  "key": "email",
+                  "value": "mahmoud@gmail.com",
+                  "type": "text",
+                  "uuid": "1edb3039-79b5-4718-bf50-946fb7ffee67"
+                },
+                {
+                  "key": "password",
+                  "value": "12345678",
+                  "type": "text",
+                  "uuid": "5ec029ce-62bb-4f6b-99b0-b936be889557"
+                },
+                {
+                  "key": "profile_image",
+                  "type": "file",
+                  "uuid": "01fb7a5e-61dd-45fb-9c7c-0e2fcf8076b8",
+                  "src": "/C:/Users/SAMA/Downloads/Gemini_Generated_Image_1p1ik51p1ik51p1i.png"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "12345678",
+                  "type": "text",
+                  "uuid": "fdb2a79d-d183-4dde-a3ad-bcd254862b5f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{Base_url}}/auth/register",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "mahmoud@gmail.com",
+                  "type": "text",
+                  "uuid": "1edb3039-79b5-4718-bf50-946fb7ffee67"
+                },
+                {
+                  "key": "password",
+                  "value": "12345678",
+                  "type": "text",
+                  "uuid": "5ec029ce-62bb-4f6b-99b0-b936be889557"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{Base_url}}/auth/login",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/profile/me",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "profile",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"product_name\": \"T-Shirt\",\r\n      \"quantity\": 2,\r\n      \"price\": 25.50,\r\n      \"options\": {\r\n        \"size\": \"M\",\r\n        \"color\": \"Blue\"\r\n      }\r\n    }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Base_url}}/order",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"product_name\": \"T-Shirt\",\r\n      \"quantity\": 2,\r\n      \"price\": 25.50,\r\n      \"options\": {\r\n        \"size\": \"M\",\r\n        \"color\": \"Blue\"\r\n      }\r\n    }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Base_url}}/orders/:id",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "index",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/order",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "show",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/orders/:id",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirm order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/orders/{{order}}/confirm",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order}}",
+                "confirm"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cancel order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/orders/{{order}}/confirm",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order}}",
+                "confirm"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/orders/:id",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pay order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gateway\":\"paypal\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Base_url}}/orders/{{order}}/pay",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order}}",
+                "pay"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "index",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/payments",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "show",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/payments/1",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "payments",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "webhook",
+      "item": [
+        {
+          "name": "webhooks",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"provider_payment_id\": \"stripe_65f2a9c8e3d21\",\r\n  \"status\": \"paid\",\r\n  \"amount\": 500,\r\n  \"currency\": \"USD\",\r\n  \"order_reference\": \"ORD-2026-000123\"\r\n}\r\n\r\n\r\n//{\r\n // \"provider_payment_id\": \"stripe_65f2a9c8e3d21\",\r\n  //\"status\": \"failed\",\r\n // \"failure_reason\": \"Insufficient funds\"\r\n//}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Base_url}}/webhooks/{{gateway}}",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "webhooks",
+                "{{gateway}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
